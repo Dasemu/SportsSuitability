@@ -1,16 +1,14 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [development, main]
   push:
-    branches: [development, main]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,4 +17,7 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew assembleDebug --no-daemon
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+      - name: Build
+        run: ./gradlew :app:assembleDebug --no-daemon
